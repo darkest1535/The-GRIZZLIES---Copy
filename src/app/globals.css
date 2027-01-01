@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #050505;
+  --color-charcoal: #151515;
+  --color-offwhite: #f2f1ed;
+  --color-concrete: #bdbdbd;
+  --color-smoke: #888888;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --bg-black: #050505;
+  --bg-charcoal: #151515;
+  --fg-offwhite: #f2f1ed;
+  --concrete: #bdbdbd;
+  --smoke: #888888;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-black);
+  color: var(--fg-offwhite);
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--fg-offwhite);
+  overflow-x: clip;
+  font-feature-settings: "ss01" 1, "cv01" 1;
+}
+
+::selection {
+  background-color: #f2f1ed;
+  color: #050505;
+}
+
+/* Editorial monochrome film texture (pure CSS, subtle) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Razor-thin architectural scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bdbdbd;
+}
